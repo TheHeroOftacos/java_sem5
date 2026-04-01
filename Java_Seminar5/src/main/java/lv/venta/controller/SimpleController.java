@@ -1,8 +1,11 @@
 package lv.venta.controller;
 
+import java.util.Random;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.ui.Model;
 
 @Controller
 @RequestMapping("/simple")
@@ -12,6 +15,15 @@ public class SimpleController {
 	public String getShowPage() {
 		System.out.println("Mans pirmais kontrolieris ir izsaukts");
 		return "show-page";//tiks paradita show-page.html lapa ieks web parluka
+	}
+	
+	@GetMapping("/data")//localhost:9000/simple/data
+	public String getDataInPage(Model model) {
+		System.out.println("izpildas datu kontrolieris");
+		Random rand = new Random();
+		String data = "@markuss " + rand.nextInt(2010, 2026);
+		model.addAttribute("package",data);
+		return "show-data-page";//tiks paradits show-data-page.html lapa
 	}
 
 }
