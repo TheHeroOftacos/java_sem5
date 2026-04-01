@@ -5,6 +5,10 @@ import java.util.Random;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+
+import lv.venta.model.Product;
+import lv.venta.model.ProductType;
+
 import org.springframework.ui.Model;
 
 @Controller
@@ -26,4 +30,10 @@ public class SimpleController {
 		return "show-data-page";//tiks paradits show-data-page.html lapa
 	}
 
+	@GetMapping("/product")//localhost:9000/simple/product
+	public String getProductInPage(Model model) {
+		Product prod = new Product("Ābols", 0.99f, 5, "Grsigs", ProductType.FOOD);
+		model.addAttribute("package", prod);
+		return "show-one-product-page"; //tiks paradits show-one-product-page.html lapa
+	}
 }
