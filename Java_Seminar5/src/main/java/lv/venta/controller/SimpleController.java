@@ -1,5 +1,7 @@
 package lv.venta.controller;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 
 import org.springframework.stereotype.Controller;
@@ -34,6 +36,19 @@ public class SimpleController {
 	public String getProductInPage(Model model) {
 		Product prod = new Product("Ābols", 0.99f, 5, "Grsigs", ProductType.FOOD);
 		model.addAttribute("package", prod);
+		Product uden = new Product("udens", 9.99f, 500, "labs", ProductType.DRINK);
+		model.addAttribute("package", uden);
 		return "show-one-product-page"; //tiks paradits show-one-product-page.html lapa
+	}
+	@GetMapping("/products")//localhost:9000/simple/products
+	public String getAllProductsInPage(Model model) {
+		Product prod1 = new Product("Ābols", 0.99f, 5, "Grsigs", ProductType.FOOD);
+		Product prod2 = new Product("udens", 9.99f, 500, "labs", ProductType.DRINK);
+		Product prod3 = new Product("Apelsins", 0.50f, 100, "suligs", ProductType.FOOD);
+
+		ArrayList<Product> allProducts = new ArrayList<Product>(Arrays.asList(prod1, prod2, prod3));
+		model.addAttribute("package", allProducts);
+
+		return "show-all-products-page"; //tiks paradits show-all-products-page.html lapa
 	}
 }

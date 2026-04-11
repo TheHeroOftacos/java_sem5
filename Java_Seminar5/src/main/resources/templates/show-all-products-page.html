@@ -1,0 +1,19 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+    <h1> Vi produkti mana veikala (dati no java puses) </h1>
+    <table>
+        <th:block th:each="prod : ${package}">
+            <tr>
+                <td th:text="${prod.id}"> </td>
+                <td th:text="${prod.title}"> </td>
+                <td th:text="${prod.price}"> </td>
+                <td th:text="${prod.description}"> </td>
+                <td th:text="${prod.quantity}"> </td>
+                <td th:text="${prod.productType}"> </td>
+            </tr>
+    </table>>
+</body>
+
+</html>
