@@ -6,6 +6,7 @@ import java.util.Random;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import lv.venta.model.Product;
@@ -50,5 +51,16 @@ public class SimpleController {
 		model.addAttribute("package", allProducts);
 
 		return "show-all-products-page"; //tiks paradits show-all-products-page.html lapa
+	}
+	@GetMapping("/add")//localhost:9000/simple/add
+	public String addNewProduct(Model model){
+		model.addAttribute("product", new Product());
+		return "add-new-product-page";
+	}
+
+	@PostMapping("/add")
+	public String postAddNewProduct(Product product) {
+		System.out.println(product);
+		return "redirect:/simple/page";
 	}
 }

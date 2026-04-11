@@ -1,0 +1,32 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <h1> Pievienot jaunu produktu </h1>
+    <form th:object="${product}" method="post" th:action="@{/simple/add}">
+    <table>
+        <tr>
+            <td> Nosaukums</td>
+            <td><input type="text" th:field="*{title}" /></input></td>
+        </tr>
+        <tr>
+            <td> Cena</td>
+            <td><input type="text" th:field="*{price}" /></input></td>
+        </tr>
+        <tr>
+            <td> daudzums</td>
+            <td><input type="text" th:field="*{quantity}" /></input></td>
+        </tr>
+        <tr>
+            <td> apraksts</td>
+            <td><input type="text" th:field="*{description}" /></input></td>
+        </tr>
+        <tr>
+            <td> produkta tips</td>
+            <td><input type="text" th:field="*{productType}" /></input></td>
+        </tr>
+    </table>
+    <input type="submit" title="saglaba"> 
+</form>
+</body>
+
+</html>
